@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MOVIE.Models"
+             xmlns:vm="clr-namespace:MOVIE.ViewModels"
+             xmlns:views="using:MOVIE.Views"
+             x:Class="MOVIE.Pages.MyListPage"
+             x:DataType="vm:MyListViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,24,16,24" Spacing="16">
+
+            <Label Text="Мой список" Style="{StaticResource TitleLabel}" />
+
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource Surface}"
+                    Padding="4">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                    <Border StrokeShape="RoundRectangle 10"
+                            BackgroundColor="{Binding IsWantSelected, Converter={StaticResource BoolToBgConverter}}"
+                            Padding="0,8">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowWantCommand}" />
+                        </Border.GestureRecognizers>
+                        <Label Text="Хочу посмотреть"
+                               HorizontalOptions="Center"
+                               TextColor="{StaticResource TextPrimary}"
+                               FontSize="13" />
+                    </Border>
+                    <Border Grid.Column="1"
+                            StrokeShape="RoundRectangle 10"
+                            BackgroundColor="{Binding IsWatchedSelected, Converter={StaticResource BoolToBgConverter}}"
+                            Padding="0,8">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowWatchedCommand}" />
+                        </Border.GestureRecognizers>
+                        <Label Text="Просмотрено"
+                               HorizontalOptions="Center"
+                               TextColor="{StaticResource TextSecondary}"
+                               FontSize="13" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <CollectionView ItemsSource="{Binding CurrentMovies}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                     Span="2"
+                                     HorizontalItemSpacing="12"
+                                     VerticalItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Movie">
+                        <views:MovieCardView PosterUrl="{Binding PosterUrl}"
+                                             Title="{Binding Title}"
+                                             Meta="{Binding Meta}"
+                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MyListViewModel}}, Path=OpenMovieCommand}"
+                                             CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

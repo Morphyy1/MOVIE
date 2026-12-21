@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MOVIE.Views.FormEntryView"
+             x:Name="root">
+    <VerticalStackLayout Spacing="6">
+        <Label Text="{Binding LabelText, Source={x:Reference root}}"
+               Style="{StaticResource CaptionLabel}" />
+        <Border HeightRequest="48"
+                StrokeShape="RoundRectangle 12"
+                BackgroundColor="{StaticResource Surface}"
+                Padding="14,0">
+            <Entry Text="{Binding Text, Source={x:Reference root}, Mode=TwoWay}"
+                   Placeholder="{Binding Placeholder, Source={x:Reference root}}"
+                   IsPassword="{Binding IsPassword, Source={x:Reference root}}"
+                   PlaceholderColor="{StaticResource TextSecondary}"
+                   TextColor="{StaticResource TextPrimary}"
+                   BackgroundColor="Transparent" />
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

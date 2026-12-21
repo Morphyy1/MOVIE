@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MOVIE.ViewModels"
+             x:Class="MOVIE.Pages.ProfilePage"
+             x:DataType="vm:ProfileViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,24,16,24" Spacing="16">
+
+            <Label Text="Профиль" Style="{StaticResource TitleLabel}" />
+
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <Border WidthRequest="56" HeightRequest="56"
+                        StrokeShape="RoundRectangle 28"
+                        BackgroundColor="{StaticResource AccentSoft}">
+                    <Label Text="👤"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="22" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label Text="{Binding DisplayName}" Style="{StaticResource BodyLabel}" />
+                    <Label Text="{Binding Login}" Style="{StaticResource CaptionLabel}" />
+                </VerticalStackLayout>
+                <Label Grid.Column="2"
+                       Text="✎"
+                       VerticalOptions="Center"
+                       TextColor="{StaticResource TextSecondary}"
+                       FontSize="18">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding EditNameCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <Border Style="{StaticResource SurfaceBorder}">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding WantCount}" Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                        <Label Text="Хочу" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding WatchedCount}" Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                        <Label Text="Просмотрено" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding DaysInCinema}" Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                        <Label Text="Дней в кино" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SurfaceBorder}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Label Text="⭐" FontSize="20" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="Знаток кино" Style="{StaticResource BodyLabel}" />
+                        <Label Text="Достижение открыто" Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="Настройки" Style="{StaticResource SubtitleLabel}" />
+
+            <Border Style="{StaticResource SurfaceBorder}" Padding="12,10">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NotificationsCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border WidthRequest="32" HeightRequest="32"
+                            StrokeShape="RoundRectangle 8"
+                            BackgroundColor="{StaticResource SurfaceAlt}">
+                        <Label Text="🔔" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="Уведомления" Style="{StaticResource BodyLabel}" />
+                        <Label Text="Push-уведомления" Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="2" IsToggled="True" OnColor="{StaticResource Accent}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SurfaceBorder}" Padding="12,10">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AboutCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border WidthRequest="32" HeightRequest="32"
+                            StrokeShape="RoundRectangle 8"
+                            BackgroundColor="{StaticResource SurfaceAlt}">
+                        <Label Text="ℹ" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="О нас" Style="{StaticResource BodyLabel}" />
+                        <Label Text="Информация о приложении" Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="›" VerticalOptions="Center"
+                           TextColor="{StaticResource TextSecondary}" FontSize="18" />
+                </Grid>
+            </Border>
+
+            <Button Text="Выйти из аккаунта"
+                    Style="{StaticResource GhostButton}"
+                    Command="{Binding LogoutCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

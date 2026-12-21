@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:MOVIE.Views"
+             xmlns:vm="clr-namespace:MOVIE.ViewModels"
+             x:Class="MOVIE.Pages.RegisterPage"
+             x:DataType="vm:RegisterViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,48,16,24" Spacing="20">
+
+            <Label Text="Приветствует вас" Style="{StaticResource TitleLabel}" />
+
+            <views:SegmentedToggleView LeftText="Вход"
+                                       RightText="Регистрация"
+                                       SelectedIndex="1"
+                                       LeftCommand="{Binding GoToLoginCommand}" />
+
+            <views:FormEntryView LabelText="Логин"
+                                 Placeholder="Morphyy"
+                                 Text="{Binding Login}" />
+            <views:FormEntryView LabelText="Пароль"
+                                 Placeholder="Введите пароль"
+                                 IsPassword="True"
+                                 Text="{Binding Password}" />
+            <views:FormEntryView LabelText="Повторите пароль"
+                                 Placeholder="Повторите пароль"
+                                 IsPassword="True"
+                                 Text="{Binding Confirm}" />
+
+            <Label Text="{Binding Error}"
+                   TextColor="{StaticResource Accent}"
+                   IsVisible="{Binding HasError}"
+                   HorizontalOptions="Center"
+                   FontSize="13" />
+
+            <Button Text="Зарегистрироваться"
+                    Style="{StaticResource GhostButton}"
+                    Command="{Binding RegisterCommand}" />
+
+            <Label Text="Уже есть аккаунт? Войти"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Accent}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

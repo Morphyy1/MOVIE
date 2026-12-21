@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MOVIE.Views.SettingRowView">
+    <Border Style="{StaticResource SurfaceBorder}" Padding="12,10">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+            <Border WidthRequest="32" HeightRequest="32"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="{StaticResource SurfaceAlt}">
+                <Label Text="!" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                <Label Text="Уведомления" Style="{StaticResource BodyLabel}" />
+                <Label Text="Push-уведомления" Style="{StaticResource CaptionLabel}" />
+            </VerticalStackLayout>
+            <Switch Grid.Column="2" IsToggled="True" OnColor="{StaticResource Accent}" />
+        </Grid>
+    </Border>
+</ContentView>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MOVIE.Models"
+             xmlns:views="clr-namespace:MOVIE.Views"
+             xmlns:vm="clr-namespace:MOVIE.ViewModels"
+             x:Class="MOVIE.Pages.HomePage"
+             x:DataType="vm:HomeViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,24,16,24" Spacing="16">
+
+            <Label Text="{Binding Greeting}" Style="{StaticResource CaptionLabel}" />
+            <Label Text="Что посмотреть?" Style="{StaticResource TitleLabel}" />
+
+            <Border HeightRequest="{StaticResource SearchHeight}"
+                    StrokeShape="RoundRectangle 22"
+                    BackgroundColor="{StaticResource Surface}"
+                    Padding="14,0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoToSearchCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <Label Text="🔍" VerticalOptions="Center" FontSize="14" />
+                    <Label Grid.Column="1"
+                           Text="Фильмы, жанры, актёры"
+                           VerticalOptions="Center"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="14" />
+                </Grid>
+            </Border>
+
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="8"
+                                       BindableLayout.ItemsSource="{Binding Genres}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <views:FilterChipView Text="{Binding .}"
+                                                  Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=SelectGenreCommand}"
+                                                  CommandParameter="{Binding .}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <Label Text="В тренде" Style="{StaticResource SubtitleLabel}" />
+
+            <VerticalStackLayout Spacing="12"
+                                 BindableLayout.ItemsSource="{Binding Trending}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Movie">
+                        <Border Style="{StaticResource SurfaceBorder}" Padding="10">
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="12">
+                                <Border HeightRequest="80"
+                                        StrokeShape="RoundRectangle 8"
+                                        BackgroundColor="{StaticResource SurfaceAlt}">
+                                    <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Title}" Style="{StaticResource BodyLabel}" />
+                                    <Label Text="{Binding Meta}" Style="{StaticResource CaptionLabel}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenMovieCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

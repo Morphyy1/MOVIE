@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:MOVIE.Views"
+             xmlns:vm="clr-namespace:MOVIE.ViewModels"
+             x:Class="MOVIE.Pages.MovieDetailsPage"
+             x:DataType="vm:MovieDetailsViewModel">
+    <ScrollView>
+        <VerticalStackLayout Spacing="16">
+
+            <Border HeightRequest="220" StrokeShape="Rectangle" BackgroundColor="{StaticResource SurfaceAlt}">
+                <Image Source="{Binding Movie.BackdropUrl}" Aspect="AspectFill" />
+            </Border>
+
+            <VerticalStackLayout Padding="16,0,16,24" Spacing="16">
+
+                <Label Text="{Binding Movie.Title}" Style="{StaticResource TitleLabel}" />
+                <Label Text="{Binding Movie.Meta}" Style="{StaticResource CaptionLabel}" />
+
+                <HorizontalStackLayout Spacing="8">
+                    <views:FilterChipView />
+                    <views:FilterChipView />
+                    <views:FilterChipView />
+                </HorizontalStackLayout>
+
+                <Border Style="{StaticResource SurfaceBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Ваша оценка" Style="{StaticResource BodyLabel}" />
+                        <views:StarRatingView />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding StatusText}" Style="{StaticResource CaptionLabel}" />
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <Button Text="Хочу"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding WantCommand}" />
+                            <Button Grid.Column="1"
+                                    Text="Просмотрено"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding WatchedCommand}" />
+                            <Button Grid.Column="2"
+                                    Text="Убрать"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding RemoveCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Text="Смотреть"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding WatchCommand}" />
+                    <Button Grid.Column="1"
+                            Text="Трейлер"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding WatchCommand}" />
+                </Grid>
+
+                <Label Text="О фильме" Style="{StaticResource SubtitleLabel}" />
+                <Label Text="{Binding Movie.Description}" Style="{StaticResource CaptionLabel}" />
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
