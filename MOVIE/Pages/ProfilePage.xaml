@@ -68,17 +68,37 @@
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding NotificationsCommand}" />
                 </Border.GestureRecognizers>
-                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                    <Border WidthRequest="32" HeightRequest="32"
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+
+                    <Border Grid.Column="0"
+                            WidthRequest="32" HeightRequest="32"
                             StrokeShape="RoundRectangle 8"
-                            BackgroundColor="{StaticResource SurfaceAlt}">
-                        <Label Text="🔔" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14" />
+                            BackgroundColor="{StaticResource SurfaceAlt}"
+                            VerticalOptions="Center">
+                        <Label Text="У"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               FontSize="14" />
                     </Border>
-                    <VerticalStackLayout Grid.Column="1" Spacing="2">
-                        <Label Text="Уведомления" Style="{StaticResource BodyLabel}" />
-                        <Label Text="Push-уведомления" Style="{StaticResource CaptionLabel}" />
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                        <Label Text="Уведомления"
+                               Style="{StaticResource BodyLabel}"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1" />
+                        <Label Text="Push-уведомления"
+                               Style="{StaticResource CaptionLabel}"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1"
+                               FontSize="11" />
                     </VerticalStackLayout>
-                    <Switch Grid.Column="2" IsToggled="True" OnColor="{StaticResource Accent}" />
+
+                    <Switch Grid.Column="2"
+                            HorizontalOptions="End"
+                            VerticalOptions="Center"
+                            IsToggled="True"
+                            OnColor="{StaticResource Accent}" />
+
                 </Grid>
             </Border>
 
@@ -90,7 +110,7 @@
                     <Border WidthRequest="32" HeightRequest="32"
                             StrokeShape="RoundRectangle 8"
                             BackgroundColor="{StaticResource SurfaceAlt}">
-                        <Label Text="ℹ" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14" />
+                        <Label Text="О" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14" />
                     </Border>
                     <VerticalStackLayout Grid.Column="1" Spacing="2">
                         <Label Text="О нас" Style="{StaticResource BodyLabel}" />

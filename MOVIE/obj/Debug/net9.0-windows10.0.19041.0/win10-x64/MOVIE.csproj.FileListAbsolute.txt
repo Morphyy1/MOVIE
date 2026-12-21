@@ -524,3 +524,9 @@ C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\wi
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\MOVIE.sourcelink.json
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\account_circle_gray.scale-100.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\account_circle_gray.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\backlives.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dune.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\anatomy.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\backlives.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\dune.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\anatomy.scale-100.png
