@@ -6,7 +6,8 @@
              xmlns:vm="clr-namespace:MOVIE.ViewModels"
              x:Class="MOVIE.Pages.HomePage"
              x:DataType="vm:HomeViewModel">
-    <ScrollView>
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
         <VerticalStackLayout Padding="16,24,16,24" Spacing="16">
 
             <Label Text="{Binding Greeting}" Style="{StaticResource CaptionLabel}" />
@@ -20,7 +21,10 @@
                     <TapGestureRecognizer Command="{Binding GoToSearchCommand}" />
                 </Border.GestureRecognizers>
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                    <Label Text="🔍" VerticalOptions="Center" FontSize="14" />
+                    <Image Source="search.png"
+                           HeightRequest="18"
+                           WidthRequest="18"
+                           VerticalOptions="Center" />
                     <Label Grid.Column="1"
                            Text="Фильмы, жанры, актёры"
                            VerticalOptions="Center"
@@ -72,4 +76,6 @@
 
         </VerticalStackLayout>
     </ScrollView>
+        <views:BottomTabBarView Grid.Row="1" ActiveTab="home" />
+    </Grid>
 </ContentPage>

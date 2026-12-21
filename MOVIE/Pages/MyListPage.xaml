@@ -6,7 +6,8 @@
              xmlns:views="using:MOVIE.Views"
              x:Class="MOVIE.Pages.MyListPage"
              x:DataType="vm:MyListViewModel">
-    <ScrollView>
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
         <VerticalStackLayout Padding="16,24,16,24" Spacing="16">
 
             <Label Text="Мой список" Style="{StaticResource TitleLabel}" />
@@ -62,4 +63,6 @@
 
         </VerticalStackLayout>
     </ScrollView>
+        <views:BottomTabBarView Grid.Row="1" ActiveTab="mylist" />
+    </Grid>
 </ContentPage>

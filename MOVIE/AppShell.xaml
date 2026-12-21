@@ -3,18 +3,13 @@
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:pages="clr-namespace:MOVIE.Pages"
        x:Class="MOVIE.AppShell"
-       Shell.TabBarBackgroundColor="{StaticResource Bg}"
-       Shell.TabBarForegroundColor="{StaticResource Accent}"
-       Shell.TabBarUnselectedColor="{StaticResource TextSecondary}"
-       Shell.NavBarIsVisible="False">
+       Shell.NavBarIsVisible="False"
+       FlyoutBehavior="Disabled">
 
     <ShellContent Route="login" ContentTemplate="{DataTemplate pages:LoginPage}" />
     <ShellContent Route="register" ContentTemplate="{DataTemplate pages:RegisterPage}" />
-
-    <TabBar Route="main">
-        <ShellContent Title="Home" Icon="home.png" Route="home" ContentTemplate="{DataTemplate pages:HomePage}" />
-        <ShellContent Title="Search" Icon="search.png" Route="search" ContentTemplate="{DataTemplate pages:SearchPage}" />
-        <ShellContent Title="My List" Icon="list.png" Route="mylist" ContentTemplate="{DataTemplate pages:MyListPage}" />
-        <ShellContent Title="Profile" Icon="user.png" Route="profile" ContentTemplate="{DataTemplate pages:ProfilePage}" />
-    </TabBar>
+    <ShellContent Route="home" ContentTemplate="{DataTemplate pages:HomePage}" />
+    <ShellContent Route="search" ContentTemplate="{DataTemplate pages:SearchPage}" />
+    <ShellContent Route="mylist" ContentTemplate="{DataTemplate pages:MyListPage}" />
+    <ShellContent Route="profile" ContentTemplate="{DataTemplate pages:ProfilePage}" />
 </Shell>

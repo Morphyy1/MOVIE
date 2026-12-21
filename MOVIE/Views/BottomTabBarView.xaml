@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MOVIE.Views.BottomTabBarView"
+             x:Name="root">
+    <Border BackgroundColor="{StaticResource Surface}"
+            Stroke="{StaticResource Divider}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 28"
+            Margin="20,0,20,16"
+            Padding="0,14">
+        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="0">
+
+            <Image x:Name="HomeIcon"
+                   Grid.Column="0"
+                   Source="home_gray.png"
+                   HeightRequest="24"
+                   WidthRequest="24"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Image x:Name="SearchIcon"
+                   Grid.Column="1"
+                   Source="search.png"
+                   HeightRequest="24"
+                   WidthRequest="24"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSearchTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Image x:Name="MyListIcon"
+                   Grid.Column="2"
+                   Source="list.png"
+                   HeightRequest="24"
+                   WidthRequest="24"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMyListTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Image x:Name="ProfileIcon"
+                   Grid.Column="3"
+                   Source="account_circle_gray.png"
+                   HeightRequest="24"
+                   WidthRequest="24"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+
+        </Grid>
+    </Border>
+</ContentView>
