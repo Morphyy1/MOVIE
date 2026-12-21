@@ -21,7 +21,7 @@ public class HomeViewModel : BaseViewModel
 
         OpenMovieCommand = new Command<Movie>(async movie => await OpenMovieAsync(movie));
         SelectGenreCommand = new Command<string>(SelectGenre);
-        GoToSearchCommand = new Command(async () => await Shell.Current.GoToAsync("//main/search"));
+        GoToSearchCommand = new Command(async () => await Shell.Current.GoToAsync("//search"));
 
         Load();
     }

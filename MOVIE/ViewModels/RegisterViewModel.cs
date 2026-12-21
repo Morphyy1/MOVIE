@@ -66,7 +66,7 @@ public class RegisterViewModel : BaseViewModel
                 return;
             }
 
-            await Shell.Current.GoToAsync("//main/home");
+            await Shell.Current.GoToAsync("//home");
         }
         finally
         {

@@ -94,6 +94,12 @@ build_metadata.AdditionalFiles.ManifestResourceName = MOVIE.Resources.Styles.Sty
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
 build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
 
+[C:/Users/Admin/RiderProjects/MOVIE/MOVIE/Views/BottomTabBarView.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MOVIE.Views.BottomTabBarView.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\BottomTabBarView.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\BottomTabBarView.xaml
+
 [C:/Users/Admin/RiderProjects/MOVIE/MOVIE/Views/FilterChipView.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = MOVIE.Views.FilterChipView.xaml

@@ -6,9 +6,11 @@
              xmlns:vm="clr-namespace:MOVIE.ViewModels"
              x:Class="MOVIE.Pages.SearchPage"
              x:DataType="vm:SearchViewModel">
-    <ScrollView>
-        <VerticalStackLayout Padding="16,24,16,24" Spacing="16">
 
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Шапка: не скроллится -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,24,16,8" Spacing="16">
             <Label Text="Поиск" Style="{StaticResource TitleLabel}" />
 
             <Border HeightRequest="{StaticResource SearchHeight}"
@@ -16,7 +18,10 @@
                     BackgroundColor="{StaticResource Surface}"
                     Padding="14,0">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                    <Label Text="🔍" VerticalOptions="Center" FontSize="14" />
+                    <Image Source="search.png"
+                           HeightRequest="18"
+                           WidthRequest="18"
+                           VerticalOptions="Center" />
                     <Entry Grid.Column="1"
                            Text="{Binding Query}"
                            Placeholder="Фильмы, жанры, актёры"
@@ -49,126 +54,138 @@
                     </BindableLayout.ItemTemplate>
                 </HorizontalStackLayout>
             </ScrollView>
+        </VerticalStackLayout>
 
-            <!-- Секции по умолчанию -->
-            <VerticalStackLayout Spacing="16" IsVisible="{Binding IsDefaultView}">
+        <!-- Скроллируемый контент -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,0,16,24" Spacing="16">
 
-                <Label Text="Для вас" Style="{StaticResource SubtitleLabel}" />
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                    <HorizontalStackLayout Spacing="12"
-                                           BindableLayout.ItemsSource="{Binding ForYou}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="models:Movie">
-                                <VerticalStackLayout WidthRequest="120" Spacing="6">
-                                    <VerticalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
-                                            CommandParameter="{Binding .}" />
-                                    </VerticalStackLayout.GestureRecognizers>
-                                    <Border HeightRequest="170"
-                                            StrokeShape="RoundRectangle 12"
-                                            BackgroundColor="{StaticResource SurfaceAlt}">
-                                        <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
-                                    </Border>
-                                    <Label Text="{Binding Title}"
-                                           Style="{StaticResource BodyLabel}"
-                                           LineBreakMode="TailTruncation"
-                                           MaxLines="2" />
-                                </VerticalStackLayout>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </HorizontalStackLayout>
-                </ScrollView>
+                <!-- Секции по умолчанию -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding IsDefaultView}">
 
-                <Label Text="Пересматриваем любимое" Style="{StaticResource SubtitleLabel}" />
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                    <HorizontalStackLayout Spacing="12"
-                                           BindableLayout.ItemsSource="{Binding Favorites}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="models:Movie">
-                                <VerticalStackLayout WidthRequest="120" Spacing="6">
-                                    <VerticalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
-                                            CommandParameter="{Binding .}" />
-                                    </VerticalStackLayout.GestureRecognizers>
-                                    <Border HeightRequest="170"
-                                            StrokeShape="RoundRectangle 12"
-                                            BackgroundColor="{StaticResource SurfaceAlt}">
-                                        <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
-                                    </Border>
-                                    <Label Text="{Binding Title}"
-                                           Style="{StaticResource BodyLabel}"
-                                           LineBreakMode="TailTruncation"
-                                           MaxLines="2" />
-                                </VerticalStackLayout>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </HorizontalStackLayout>
-                </ScrollView>
-
-                <Label Text="Сериалы на основе ваших интересов" Style="{StaticResource SubtitleLabel}" />
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                    <HorizontalStackLayout Spacing="12"
-                                           BindableLayout.ItemsSource="{Binding BasedOnInterests}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="models:Movie">
-                                <VerticalStackLayout WidthRequest="120" Spacing="6">
-                                    <VerticalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
-                                            CommandParameter="{Binding .}" />
-                                    </VerticalStackLayout.GestureRecognizers>
-                                    <Border HeightRequest="170"
-                                            StrokeShape="RoundRectangle 12"
-                                            BackgroundColor="{StaticResource SurfaceAlt}">
-                                        <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
-                                    </Border>
-                                    <Label Text="{Binding Title}"
-                                           Style="{StaticResource BodyLabel}"
-                                           LineBreakMode="TailTruncation"
-                                           MaxLines="2" />
-                                </VerticalStackLayout>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </HorizontalStackLayout>
-                </ScrollView>
-
-            </VerticalStackLayout>
-
-            <!-- Результаты поиска -->
-            <VerticalStackLayout Spacing="16" IsVisible="{Binding IsSearchView}">
-
-                <Label Text="Результаты поиска" Style="{StaticResource SubtitleLabel}" />
-
-                <VerticalStackLayout Spacing="12"
-                                     BindableLayout.ItemsSource="{Binding Results}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="models:Movie">
-                            <Border Style="{StaticResource SurfaceBorder}" Padding="10">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
-                                        CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>
-                                <Grid ColumnDefinitions="100,*" ColumnSpacing="12">
-                                    <Border HeightRequest="80"
-                                            StrokeShape="RoundRectangle 8"
-                                            BackgroundColor="{StaticResource SurfaceAlt}">
-                                        <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
-                                    </Border>
-                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
-                                        <Label Text="{Binding Title}" Style="{StaticResource BodyLabel}" />
-                                        <Label Text="{Binding Meta}" Style="{StaticResource CaptionLabel}" />
+                    <Label Text="Для вас" Style="{StaticResource SubtitleLabel}" />
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout Spacing="12"
+                                               BindableLayout.ItemsSource="{Binding ForYou}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Movie">
+                                    <VerticalStackLayout WidthRequest="120" Spacing="6">
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
+                                        <Border HeightRequest="170"
+                                                StrokeShape="RoundRectangle 12"
+                                                BackgroundColor="{StaticResource SurfaceAlt}">
+                                            <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
+                                        </Border>
+                                        <Label Text="{Binding Title}"
+                                               Style="{StaticResource BodyLabel}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="2" />
                                     </VerticalStackLayout>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
+                    <Label Text="Пересматриваем любимое" Style="{StaticResource SubtitleLabel}" />
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout Spacing="12"
+                                               BindableLayout.ItemsSource="{Binding Favorites}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Movie">
+                                    <VerticalStackLayout WidthRequest="120" Spacing="6">
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
+                                        <Border HeightRequest="170"
+                                                StrokeShape="RoundRectangle 12"
+                                                BackgroundColor="{StaticResource SurfaceAlt}">
+                                            <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
+                                        </Border>
+                                        <Label Text="{Binding Title}"
+                                               Style="{StaticResource BodyLabel}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="2" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
+                    <Label Text="Сериалы на основе ваших интересов" Style="{StaticResource SubtitleLabel}" />
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout Spacing="12"
+                                               BindableLayout.ItemsSource="{Binding BasedOnInterests}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Movie">
+                                    <VerticalStackLayout WidthRequest="120" Spacing="6">
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
+                                        <Border HeightRequest="170"
+                                                StrokeShape="RoundRectangle 12"
+                                                BackgroundColor="{StaticResource SurfaceAlt}">
+                                            <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
+                                        </Border>
+                                        <Label Text="{Binding Title}"
+                                               Style="{StaticResource BodyLabel}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="2" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
+                </VerticalStackLayout>
+
+                <!-- Результаты поиска -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding IsSearchView}">
+
+                    <Label Text="Результаты поиска" Style="{StaticResource SubtitleLabel}" />
+
+                    <VerticalStackLayout Spacing="12"
+                                         BindableLayout.ItemsSource="{Binding Results}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Movie">
+                                <Border Style="{StaticResource SurfaceBorder}" Padding="10">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenMovieCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="100,*" ColumnSpacing="12">
+                                        <Border HeightRequest="80"
+                                                StrokeShape="RoundRectangle 8"
+                                                BackgroundColor="{StaticResource SurfaceAlt}">
+                                            <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                            <Label Text="{Binding Title}" Style="{StaticResource BodyLabel}" />
+                                            <Label Text="{Binding Meta}" Style="{StaticResource CaptionLabel}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
+        </ScrollView>
 
-        </VerticalStackLayout>
-    </ScrollView>
+        <!-- Нижний бар -->
+        <views:BottomTabBarView Grid.Row="2"
+                                x:Name="TabBar"
+                                ActiveTab="search" />
+
+    </Grid>
 </ContentPage>

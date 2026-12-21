@@ -110,11 +110,6 @@ C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\wi
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\mauifont.stamp
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\f\OpenSans-Regular.ttf
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\f\OpenSans-Semibold.ttf
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\dotnet_bot.scale-400.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\dotnet_bot.scale-200.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\dotnet_bot.scale-150.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\dotnet_bot.scale-125.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\dotnet_bot.scale-100.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\appiconLargeTile.scale-400.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\appiconLargeTile.scale-200.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\appiconLargeTile.scale-150.png
@@ -242,11 +237,6 @@ C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\wi
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\appiconWideTile.scale-150.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\appiconWideTile.scale-200.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\appiconWideTile.scale-400.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dotnet_bot.scale-100.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dotnet_bot.scale-125.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dotnet_bot.scale-150.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dotnet_bot.scale-200.png
-C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dotnet_bot.scale-400.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\CoreMessagingXP.dll
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dcompi.dll
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\dwmcorei.dll
@@ -531,3 +521,6 @@ C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\wi
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\search.scale-100.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\turned_in_not.scale-100.png
 C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\account_circle.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\MOVIE.sourcelink.json
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\account_circle_gray.scale-100.png
+C:\Users\Admin\RiderProjects\MOVIE\MOVIE\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\account_circle_gray.scale-100.png
